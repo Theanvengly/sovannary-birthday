@@ -2,186 +2,218 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f5eaff">
-  <title>Happy Birthday Sovannary 💜</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sovannary 💜</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <div class="floating-decor" aria-hidden="true">
-    <span>💜</span><span>🦋</span><span>♡</span><span>✨</span>
-    <span>💗</span><span>🦋</span><span>✧</span><span>💜</span>
-  </div>
+    <!-- Floating Decorations -->
+    <div class="floating-decorations" id="decorations"></div>
 
-  <main>
-
-    <!-- 1. WELCOME SCREEN -->
-    <section class="screen active" id="welcome">
-      <div class="moon">☾</div>
-      <p class="small-title">A MAGICAL SURPRISE FOR SOMEONE SPECIAL</p>
-      <h1>Happy Birthday<br><span>Sovannary</span> 💜</h1>
-      <p class="description">
-        Today is your special day.<br>
-        I prepared a little something just for you.
-      </p>
-      <button class="main-btn" id="startBtn">
-        Open My Surprise 🎁
-      </button>
-      <p class="hint">A little magic is waiting for you...</p>
+    <!-- SCREEN 1: WELCOME -->
+    <section class="screen active" id="welcomeScreen">
+        <div class="welcome-content">
+            <div class="welcome-icon">🎁</div>
+            <p class="small-text">A little something special for you</p>
+            <h1>Happy Birthday!</h1>
+            <h2>Sovannary 💜</h2>
+            <p class="welcome-message">
+                Today is all about you. I prepared something special.
+                Are you ready?
+            </p>
+            <button class="main-btn" id="openSurpriseBtn">
+                Open My Surprise 🎁
+            </button>
+        </div>
     </section>
 
-    <!-- 2. PHOTO GALLERY -->
-    <section class="screen" id="gallery">
-      <p class="small-title">A LITTLE SURPRISE FOR YOU</p>
-      <h2>Beautiful Moments 💜</h2>
-      <p class="description">
-        A little collection of lovely pictures.
-      </p>
+    <!-- SCREEN 2: PHOTO GALLERY -->
+    <section class="screen" id="galleryScreen">
+        <div class="page-content">
+            <p class="small-text">A collection of lovely moments</p>
+            <h1>A Little Surprise for You 💜</h1>
+            <p class="section-description">
+                Eight little pictures to make your day brighter.
+            </p>
 
-      <div class="gallery">
-        <button class="polaroid rotate-left" data-photo="photos/photo1.jpg">
-          <img src="photos/photo1.jpg" alt="Sovannary photo 1">
-          <span>Sweet smile ♡</span>
-        </button>
+            <div class="photo-gallery" id="photoGallery">
 
-        <button class="polaroid rotate-right" data-photo="photos/photo2.jpg">
-          <img src="photos/photo2.jpg" alt="Sovannary photo 2">
-          <span>Simply lovely ✨</span>
-        </button>
+                <!-- First 4 photos -->
+                <div class="polaroid">
+                    <img src="photos/photo1.jpg" alt="Photo 1">
+                    <p>Beautiful moment 💜</p>
+                </div>
 
-        <button class="polaroid rotate-right" data-photo="photos/photo3.jpg">
-          <img src="photos/photo3.jpg" alt="Sovannary photo 3">
-          <span>A special moment 💜</span>
-        </button>
+                <div class="polaroid">
+                    <img src="photos/photo2.jpg" alt="Photo 2">
+                    <p>Sweet memories ✨</p>
+                </div>
 
-        <button class="polaroid rotate-left" data-photo="photos/photo4.jpg">
-          <img src="photos/photo4.jpg" alt="Sovannary photo 4">
-          <span>Keep shining 🦋</span>
-        </button>
-      </div>
+                <div class="polaroid">
+                    <img src="photos/photo3.jpg" alt="Photo 3">
+                    <p>Keep smiling 🌷</p>
+                </div>
 
-      <button class="main-btn" id="letterBtn">
-        Continue to your letter 💌
-      </button>
-      <button class="back-btn" data-back="welcome">← Back</button>
+                <div class="polaroid">
+                    <img src="photos/photo4.jpg" alt="Photo 4">
+                    <p>Stay wonderful 💕</p>
+                </div>
+
+                <!-- Extra 4 hidden photos -->
+                <div class="polaroid extra-photo">
+                    <img src="photos/photo5.jpg" alt="Photo 5">
+                    <p>A special moment 💜</p>
+                </div>
+
+                <div class="polaroid extra-photo">
+                    <img src="photos/photo6.jpg" alt="Photo 6">
+                    <p>Little happiness 🌸</p>
+                </div>
+
+                <div class="polaroid extra-photo">
+                    <img src="photos/photo7.jpg" alt="Photo 7">
+                    <p>Keep shining ✨</p>
+                </div>
+
+                <div class="polaroid extra-photo">
+                    <img src="photos/photo8.jpg" alt="Photo 8">
+                    <p>Always be happy 💗</p>
+                </div>
+
+            </div>
+
+            <button class="see-more-btn" id="seeMoreBtn">
+                See More Photos ✨
+            </button>
+
+            <div class="navigation">
+                <button class="secondary-btn" data-back="welcomeScreen">
+                    ← Back
+                </button>
+                <button class="main-btn" data-next="letterScreen">
+                    Continue 💌
+                </button>
+            </div>
+        </div>
     </section>
 
-    <!-- PHOTO ENLARGEMENT -->
+    <!-- PHOTO LIGHTBOX -->
     <div class="lightbox" id="lightbox">
-      <button class="close-lightbox" id="closeLightbox" aria-label="Close photo">×</button>
-      <img id="lightboxImage" src="" alt="Enlarged photo">
+        <button class="close-lightbox" id="closeLightbox">×</button>
+        <img id="lightboxImage" src="" alt="Enlarged photo">
     </div>
 
-    <!-- 3. LETTER -->
-    <section class="screen" id="letter">
-      <p class="small-title">A LETTER FOR YOU</p>
-      <h2>Dear Sovannary 💌</h2>
+    <!-- SCREEN 3: LETTER -->
+    <section class="screen" id="letterScreen">
+        <div class="page-content letter-content">
+            <p class="small-text">A little message from the heart</p>
+            <h1>A Letter for You 💌</h1>
 
-      <div class="envelope-area">
-        <div class="envelope" id="envelope">
-          <div class="envelope-flap"></div>
-          <div class="letter-paper">
-            <p id="typedMessage"></p>
-          </div>
-          <div class="envelope-heart">♡</div>
+            <div class="envelope" id="envelope">
+                <div class="envelope-back"></div>
+                <div class="letter-paper">
+                    <div class="letter-text" id="letterText"></div>
+                </div>
+                <div class="envelope-flap"></div>
+                <div class="envelope-front"></div>
+                <div class="envelope-heart">💜</div>
+            </div>
+
+            <button class="main-btn" id="openLetterBtn">
+                Open Your Letter 💌
+            </button>
+
+            <div class="navigation">
+                <button class="secondary-btn" data-back="galleryScreen">
+                    ← Back
+                </button>
+                <button class="main-btn" data-next="birthdayScreen">
+                    Continue 🎂
+                </button>
+            </div>
         </div>
-      </div>
-
-      <button class="main-btn" id="openLetterBtn">
-        Open your letter 💜
-      </button>
-
-      <button class="main-btn hidden" id="cakeBtn">
-        Continue to celebration ✨
-      </button>
-      <button class="back-btn" data-back="gallery">← Back</button>
     </section>
 
-    <!-- 4. BIRTHDAY CELEBRATION -->
-    <section class="screen" id="celebration">
-      <p class="small-title">LET'S CELEBRATE!</p>
-      <h2>Make a Birthday Wish 🎂</h2>
-      <p class="description">
-        Make a wish and tap the button to blow out your candles!
-      </p>
+    <!-- SCREEN 4: BIRTHDAY CELEBRATION -->
+    <section class="screen" id="birthdayScreen">
+        <div class="page-content celebration-content">
+            <p class="small-text">It's celebration time!</p>
+            <h1>Make a Wish! 🎂</h1>
 
-      <div class="cake-scene">
-        <div class="cake-candles">
-          <span class="candle"><i class="flame"></i></span>
-          <span class="candle"><i class="flame"></i></span>
-          <span class="candle"><i class="flame"></i></span>
+            <p class="section-description">
+                A special cake for a special day.
+            </p>
+
+            <div class="cake-area">
+                <div class="cake">
+                    <div class="candle">
+                        <div class="flame" id="flame"></div>
+                    </div>
+                    <div class="cake-top"></div>
+                    <div class="cake-middle"></div>
+                    <div class="cake-bottom"></div>
+                    <div class="cake-plate"></div>
+                </div>
+            </div>
+
+            <p class="candle-message" id="candleMessage">
+                Tap the button to blow out your candle! ✨
+            </p>
+
+            <button class="main-btn" id="blowCandleBtn">
+                Blow the Candle 🕯️
+            </button>
+
+            <div class="navigation">
+                <button class="secondary-btn" data-back="letterScreen">
+                    ← Back
+                </button>
+                <button class="main-btn" data-next="finalScreen">
+                    Next Surprise 🎁
+                </button>
+            </div>
         </div>
-        <div class="cake-top"></div>
-        <div class="cake-body">
-          <span class="icing"></span>
-          <span class="drip drip-one"></span>
-          <span class="drip drip-two"></span>
-          <span class="drip drip-three"></span>
-        </div>
-        <div class="cake-plate"></div>
-      </div>
-
-      <p id="wishText" class="wish-text">
-        Close your eyes and make a little wish.
-      </p>
-
-      <button class="main-btn" id="wishBtn">
-        Make a Wish ✨
-      </button>
-
-      <button class="main-btn hidden" id="finalBtn">
-        One Last Surprise 💜
-      </button>
-      <button class="back-btn" data-back="letter">← Back</button>
     </section>
 
-    <!-- 5. FINAL SURPRISE -->
-    <section class="screen" id="final">
-      <div class="big-heart">💜</div>
-      <p class="small-title">A LITTLE MESSAGE FROM THE HEART</p>
-      <h2>Keep Shining, Sovannary!</h2>
+    <!-- SCREEN 5: FINAL SURPRISE -->
+    <section class="screen" id="finalScreen">
+        <div class="welcome-content final-content">
+            <div class="final-icon">💜✨</div>
+            <p class="small-text">One last little surprise...</p>
 
-      <p class="final-message">
-        May your days always be filled with happiness,
-        your heart with peace, and your life with beautiful
-        opportunities.
+            <h1>For You, Sovannary!</h1>
 
-        <br><br>
+            <div class="final-message">
+                May your days be filled with happiness,
+                your heart with peace, and your future
+                with beautiful opportunities.
 
-        May every little dream you have find its way to you.
-        Keep smiling, keep shining, and never forget how
-        special you are.
+                <br><br>
 
-        <br><br>
+                Keep smiling, keep shining, and never
+                stop being the wonderful person you are.
 
-        Wishing you a wonderful birthday and an amazing
-        year ahead. You deserve all the beautiful things
-        life has to offer. 💜
-      </p>
+                <br><br>
 
-      <div class="birthday-wish">
-        ✨ Happy Birthday, Sovannary ✨
-      </div>
+                Wishing you the happiest birthday! 💜
+            </div>
 
-      <button class="main-btn" id="lastSurpriseBtn">
-        One Last Surprise 💜
-      </button>
+            <button class="main-btn" id="lastSurpriseBtn">
+                One Last Surprise 💜
+            </button>
 
-      <p id="lastMessage" class="last-message hidden">
-        Sending you a sky full of wishes and a heart full of happiness! 🦋💗
-      </p>
+            <p class="last-message hidden" id="lastMessage">
+                You deserve all the happiness in the world! 🌷
+            </p>
 
-      <button class="back-btn" id="replayBtn">
-        ↻ Start Again
-      </button>
+            <button class="secondary-btn replay-btn" id="replayBtn">
+                ↻ Replay From Beginning
+            </button>
+        </div>
     </section>
 
-  </main>
-
-  <div id="effects" aria-hidden="true"></div>
-
-  <script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
