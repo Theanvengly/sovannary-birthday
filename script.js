@@ -1,65 +1,231 @@
-const intro = document.getElementById("intro");
-const surprise = document.getElementById("surprise");
-const particles = document.getElementById("particles");
-const openGift = document.getElementById("openGift");
-const moreLove = document.getElementById("moreLove");
-const finalMessage = document.getElementById("finalMessage");
-const replay = document.getElementById("replay");
 
-const symbols = ["♡", "✦", "✧", "♥", "✿"];
+// =====================================
+// SOVANNARY'S MAGICAL BIRTHDAY WEBSITE
+// =====================================
 
-function floatDecorations(count = 22) {
-  for (let i = 0; i < count; i++) {
-    const item = document.createElement("span");
-    item.className = "particle";
-    item.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-    item.style.left = `${Math.random() * 100}%`;
-    item.style.fontSize = `${12 + Math.random() * 19}px`;
-    item.style.animationDuration = `${7 + Math.random() * 8}s`;
-    item.style.animationDelay = `${Math.random() * 4}s`;
-    particles.appendChild(item);
-    setTimeout(() => item.remove(), 16000);
+const screens = document.querySelectorAll(".screen");
+
+function showScreen(screenId) {
+  screens.forEach(screen => screen.classList.remove("active"));
+  document.getElementById(screenId).classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// 1. WELCOME
+document.getElementById("startBtn").addEventListener("click", () => {
+  showScreen("gallery");
+});
+
+// 2. PHOTO GALLERY
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+
+document.querySelectorAll(".polaroid").forEach(card => {
+  card.addEventListener("click", () => {
+    const photo = card.dataset.photo;
+    lightboxImage.src = photo;
+    lightbox.classList.add("show");
+  });
+});
+
+function closePhoto() {
+  lightbox.classList.remove("show");
+  lightboxImage.src = "";
+}
+
+document.getElementById("closeLightbox").addEventListener("click", closePhoto);
+
+lightbox.addEventListener("click", event => {
+  if (event.target === lightbox) closePhoto();
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closePhoto();
+});
+
+document.getElementById("letterBtn").addEventListener("click", () => {
+  showScreen("letter");
+});
+
+// 3. LETTER TYPING ANIMATION
+
+const birthdayLetter = `I hope your birthday is filled with happiness, laughter, and beautiful little surprises.
+
+May every new day bring you something to smile about. May you find courage in difficult moments, peace in your heart, and happiness in the little things.
+
+You deserve kindness, success, and all the wonderful opportunities life can bring.
+
+Keep being your lovely self. Never stop dreaming, growing, and shining.
+
+Happy Birthday, Sovannary! 💜
+
+With warm wishes,
+Someone who wishes you the best. ♡`;
+
+const typedMessage = document.getElementById("typedMessage");
+const envelope = document.getElementById("envelope");
+const openLetterBtn = document.getElementById("openLetterBtn");
+const cakeBtn = document.getElementById("cakeBtn");
+
+let typingStarted = false;
+let typingTimer;
+
+openLetterBtn.addEventListener("click", () => {
+  if (typingStarted) return;
+
+  typingStarted = true;
+  envelope.classList.add("open");
+  openLetterBtn.textContent = "Opening your letter... 💌";
+
+  const characters = Array.from(birthdayLetter);
+  let index = 0;
+
+  function typeNextCharacter() {
+    if (index < characters.length) {
+      typedMessage.textContent += characters[index];
+      index++;
+      typingTimer = setTimeout(typeNextCharacter, 38);
+    } else {
+      openLetterBtn.classList.add("hidden");
+      cakeBtn.classList.remove("hidden");
+    }
+  }
+
+  setTimeout(typeNextCharacter, 850);
+});
+
+cakeBtn.addEventListener("click", () => {
+  showScreen("celebration");
+});
+
+// 4. BIRTHDAY CELEBRATION
+
+function createConfetti(amount = 100) {
+  const effects = document.getElementById("effects");
+  const colors = [
+    "#c9a4e9",
+    "#f5c6e6",
+    "#fff0a8",
+    "#ad91dc",
+    "#ffffff",
+    "#e9b8d8"
+  ];
+
+  for (let i = 0; i < amount; i++) {
+    const piece = document.createElement("span");
+    piece.className = "confetti";
+    piece.style.left = Math.random() * 100 + "%";
+    piece.style.background = colors[
+      Math.floor(Math.random() * colors.length)
+    ];
+    piece.style.animationDelay = Math.random() * 1.2 + "s";
+    piece.style.animationDuration = 2.5 + Math.random() * 2 + "s";
+
+    effects.appendChild(piece);
+
+    setTimeout(() => piece.remove(), 5000);
   }
 }
 
-function celebrate() {
-  const pieces = ["✦", "♥", "♡", "✿", "✧"];
-  for (let i = 0; i < 55; i++) {
-    const bit = document.createElement("span");
-    bit.className = "confetti";
-    bit.textContent = pieces[Math.floor(Math.random() * pieces.length)];
-    bit.style.left = `${Math.random() * 100}vw`;
-    bit.style.color = ["#e8caff", "#f6c8ef", "#c7a0ff", "#fff0ff"][Math.floor(Math.random() * 4)];
-    bit.style.fontSize = `${12 + Math.random() * 18}px`;
-    bit.style.animationDelay = `${Math.random() * 1.2}s`;
-    document.body.appendChild(bit);
-    setTimeout(() => bit.remove(), 5000);
+function createFireworks() {
+  const effects = document.getElementById("effects");
+  const symbols = ["✨", "💜", "🎆", "🌟", "💗"];
+
+  for (let i = 0; i < 18; i++) {
+    const firework = document.createElement("span");
+    firework.className = "firework";
+    firework.textContent = symbols[
+      Math.floor(Math.random() * symbols.length)
+    ];
+
+    firework.style.left = Math.random() * 90 + 5 + "%";
+    firework.style.top = Math.random() * 65 + 10 + "%";
+    firework.style.animationDelay = Math.random() * 1.2 + "s";
+
+    effects.appendChild(firework);
+
+    setTimeout(() => firework.remove(), 2500);
   }
 }
 
-openGift.addEventListener("click", () => {
-  intro.classList.add("hidden");
-  surprise.classList.remove("hidden");
-  floatDecorations(35);
-  celebrate();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+document.getElementById("wishBtn").addEventListener("click", () => {
+  const flames = document.querySelectorAll(".flame");
+
+  // Blow out all the candles
+  flames.forEach((flame, index) => {
+    setTimeout(() => flame.classList.add("out"), index * 250);
+  });
+
+  document.getElementById("wishText").textContent =
+    "Your wish has been sent into the universe! 💜";
+
+  document.getElementById("wishBtn").disabled = true;
+  document.getElementById("wishBtn").textContent = "Wish made! ✨";
+
+  createConfetti(140);
+  createFireworks();
+
+  setTimeout(() => {
+    document.getElementById("finalBtn").classList.remove("hidden");
+  }, 1500);
 });
 
-moreLove.addEventListener("click", () => {
-  finalMessage.classList.remove("hidden");
-  moreLove.textContent = "A little happiness, just for you 💜";
-  moreLove.disabled = true;
-  celebrate();
+document.getElementById("finalBtn").addEventListener("click", () => {
+  showScreen("final");
+  createConfetti(70);
 });
 
-replay.addEventListener("click", () => {
-  surprise.classList.add("hidden");
-  intro.classList.remove("hidden");
-  finalMessage.classList.add("hidden");
-  moreLove.disabled = false;
-  moreLove.textContent = "One more little surprise ✨";
-  window.scrollTo({ top: 0, behavior: "smooth" });
+// 5. FINAL SURPRISE
+
+document.getElementById("lastSurpriseBtn").addEventListener("click", () => {
+  const message = document.getElementById("lastMessage");
+
+  message.classList.remove("hidden");
+  document.getElementById("lastSurpriseBtn").textContent =
+    "A little magic for you 💜";
+
+  createConfetti(120);
+  createFireworks();
 });
 
-floatDecorations(18);
-setInterval(() => floatDecorations(5), 4500);
+// REPLAY THE WHOLE EXPERIENCE
+
+document.getElementById("replayBtn").addEventListener("click", () => {
+  // Reset letter
+  clearTimeout(typingTimer);
+  typingStarted = false;
+  typedMessage.textContent = "";
+  envelope.classList.remove("open");
+
+  openLetterBtn.classList.remove("hidden");
+  openLetterBtn.textContent = "Open your letter 💜";
+  cakeBtn.classList.add("hidden");
+
+  // Reset candles
+  document.querySelectorAll(".flame").forEach(flame => {
+    flame.classList.remove("out");
+  });
+
+  // Reset birthday wish
+  document.getElementById("wishText").textContent =
+    "Close your eyes and make a little wish.";
+
+  document.getElementById("wishBtn").disabled = false;
+  document.getElementById("wishBtn").textContent = "Make a Wish ✨";
+
+  // Reset final screen
+  document.getElementById("finalBtn").classList.add("hidden");
+  document.getElementById("lastMessage").classList.add("hidden");
+  document.getElementById("lastSurpriseBtn").textContent =
+    "One Last Surprise 💜";
+
+  showScreen("welcome");
+});
+
+// BACK BUTTONS
+
+document.querySelectorAll(".back-btn[data-back]").forEach(button => {
+  button.addEventListener("click", () => {
+    showScreen(button.dataset.back);
+  });
+});

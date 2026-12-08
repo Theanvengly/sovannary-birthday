@@ -1,73 +1,187 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#24113f">
-  <title>For Sovannary 💜</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#f5eaff">
+  <title>Happy Birthday Sovannary 💜</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="sky-glow glow-one"></div>
-  <div class="sky-glow glow-two"></div>
-  <div id="particles" aria-hidden="true"></div>
 
-  <main class="experience">
-    <section class="intro" id="intro">
-      <p class="eyebrow">A LITTLE SURPRISE FOR YOU</p>
-      <div class="gift-scene" aria-label="A purple birthday present">
-        <div class="gift-shadow"></div>
-        <div class="gift-box">
-          <div class="box-front"><span class="box-heart">♥</span></div>
-          <div class="box-side"></div>
-          <div class="box-lid">
-            <div class="lid-ribbon"></div>
-            <div class="bow bow-left"></div>
-            <div class="bow bow-right"></div>
-            <div class="bow-knot"></div>
-          </div>
-        </div>
-        <span class="sparkle sparkle-a">✦</span>
-        <span class="sparkle sparkle-b">✧</span>
-        <span class="sparkle sparkle-c">✦</span>
-      </div>
-      <h1>Something special<br><em>is waiting for you</em></h1>
-      <p class="intro-copy">A tiny gift, wrapped in a little bit of magic and lots of love.</p>
-      <button class="primary-button" id="openGift">Open your gift <span>♡</span></button>
-      <p class="small-note">Made especially for Sovannary</p>
+  <div class="floating-decor" aria-hidden="true">
+    <span>💜</span><span>🦋</span><span>♡</span><span>✨</span>
+    <span>💗</span><span>🦋</span><span>✧</span><span>💜</span>
+  </div>
+
+  <main>
+
+    <!-- 1. WELCOME SCREEN -->
+    <section class="screen active" id="welcome">
+      <div class="moon">☾</div>
+      <p class="small-title">A MAGICAL SURPRISE FOR SOMEONE SPECIAL</p>
+      <h1>Happy Birthday<br><span>Sovannary</span> 💜</h1>
+      <p class="description">
+        Today is your special day.<br>
+        I prepared a little something just for you.
+      </p>
+      <button class="main-btn" id="startBtn">
+        Open My Surprise 🎁
+      </button>
+      <p class="hint">A little magic is waiting for you...</p>
     </section>
 
-    <section class="surprise hidden" id="surprise" aria-live="polite">
-      <p class="eyebrow">TODAY IS ALL ABOUT YOU</p>
-      <div class="birthday-cake" aria-hidden="true">
-        <div class="candles"><i></i><i></i><i></i></div>
-        <div class="flames"><b>✦</b><b>✦</b><b>✦</b></div>
-        <div class="cake-top"></div><div class="cake-middle"></div><div class="cake-bottom"></div>
+    <!-- 2. PHOTO GALLERY -->
+    <section class="screen" id="gallery">
+      <p class="small-title">A LITTLE SURPRISE FOR YOU</p>
+      <h2>Beautiful Moments 💜</h2>
+      <p class="description">
+        A little collection of lovely pictures.
+      </p>
+
+      <div class="gallery">
+        <button class="polaroid rotate-left" data-photo="photos/photo1.jpg">
+          <img src="photos/photo1.jpg" alt="Sovannary photo 1">
+          <span>Sweet smile ♡</span>
+        </button>
+
+        <button class="polaroid rotate-right" data-photo="photos/photo2.jpg">
+          <img src="photos/photo2.jpg" alt="Sovannary photo 2">
+          <span>Simply lovely ✨</span>
+        </button>
+
+        <button class="polaroid rotate-right" data-photo="photos/photo3.jpg">
+          <img src="photos/photo3.jpg" alt="Sovannary photo 3">
+          <span>A special moment 💜</span>
+        </button>
+
+        <button class="polaroid rotate-left" data-photo="photos/photo4.jpg">
+          <img src="photos/photo4.jpg" alt="Sovannary photo 4">
+          <span>Keep shining 🦋</span>
+        </button>
+      </div>
+
+      <button class="main-btn" id="letterBtn">
+        Continue to your letter 💌
+      </button>
+      <button class="back-btn" data-back="welcome">← Back</button>
+    </section>
+
+    <!-- PHOTO ENLARGEMENT -->
+    <div class="lightbox" id="lightbox">
+      <button class="close-lightbox" id="closeLightbox" aria-label="Close photo">×</button>
+      <img id="lightboxImage" src="" alt="Enlarged photo">
+    </div>
+
+    <!-- 3. LETTER -->
+    <section class="screen" id="letter">
+      <p class="small-title">A LETTER FOR YOU</p>
+      <h2>Dear Sovannary 💌</h2>
+
+      <div class="envelope-area">
+        <div class="envelope" id="envelope">
+          <div class="envelope-flap"></div>
+          <div class="letter-paper">
+            <p id="typedMessage"></p>
+          </div>
+          <div class="envelope-heart">♡</div>
+        </div>
+      </div>
+
+      <button class="main-btn" id="openLetterBtn">
+        Open your letter 💜
+      </button>
+
+      <button class="main-btn hidden" id="cakeBtn">
+        Continue to celebration ✨
+      </button>
+      <button class="back-btn" data-back="gallery">← Back</button>
+    </section>
+
+    <!-- 4. BIRTHDAY CELEBRATION -->
+    <section class="screen" id="celebration">
+      <p class="small-title">LET'S CELEBRATE!</p>
+      <h2>Make a Birthday Wish 🎂</h2>
+      <p class="description">
+        Make a wish and tap the button to blow out your candles!
+      </p>
+
+      <div class="cake-scene">
+        <div class="cake-candles">
+          <span class="candle"><i class="flame"></i></span>
+          <span class="candle"><i class="flame"></i></span>
+          <span class="candle"><i class="flame"></i></span>
+        </div>
+        <div class="cake-top"></div>
+        <div class="cake-body">
+          <span class="icing"></span>
+          <span class="drip drip-one"></span>
+          <span class="drip drip-two"></span>
+          <span class="drip drip-three"></span>
+        </div>
         <div class="cake-plate"></div>
       </div>
-      <h1>Happy Birthday,<br><em>Sovannary!</em></h1>
-      <p class="wish-line">May your day sparkle as beautifully as you do. 💜</p>
 
-      <article class="letter">
-        <div class="letter-icon">✉</div>
-        <p class="letter-label">A LITTLE NOTE FOR YOU</p>
-        <h2>Dear Sovannary,</h2>
-        <p>On your special day, I hope you feel surrounded by happiness, kindness, and all the little things that make you smile.</p>
-        <p>May this new chapter bring you beautiful memories, exciting adventures, and countless reasons to be happy. Keep shining in your own lovely way.</p>
-        <p class="letter-end">You deserve all the good things in the world. ♡</p>
-        <p class="signature">With love, <span>Someone who cares about you</span></p>
-      </article>
+      <p id="wishText" class="wish-text">
+        Close your eyes and make a little wish.
+      </p>
 
-      <button class="secondary-button" id="moreLove">One more little surprise ✨</button>
-      <p class="final-message hidden" id="finalMessage">No matter how many candles are on your cake, I hope your wishes come true. Happy Birthday, Sovannary! 💜</p>
-      <button class="restart-button" id="replay">↻ Replay the surprise</button>
+      <button class="main-btn" id="wishBtn">
+        Make a Wish ✨
+      </button>
+
+      <button class="main-btn hidden" id="finalBtn">
+        One Last Surprise 💜
+      </button>
+      <button class="back-btn" data-back="letter">← Back</button>
     </section>
 
-    <footer>MADE WITH <span>♥</span> JUST FOR SOVANNARY</footer>
+    <!-- 5. FINAL SURPRISE -->
+    <section class="screen" id="final">
+      <div class="big-heart">💜</div>
+      <p class="small-title">A LITTLE MESSAGE FROM THE HEART</p>
+      <h2>Keep Shining, Sovannary!</h2>
+
+      <p class="final-message">
+        May your days always be filled with happiness,
+        your heart with peace, and your life with beautiful
+        opportunities.
+
+        <br><br>
+
+        May every little dream you have find its way to you.
+        Keep smiling, keep shining, and never forget how
+        special you are.
+
+        <br><br>
+
+        Wishing you a wonderful birthday and an amazing
+        year ahead. You deserve all the beautiful things
+        life has to offer. 💜
+      </p>
+
+      <div class="birthday-wish">
+        ✨ Happy Birthday, Sovannary ✨
+      </div>
+
+      <button class="main-btn" id="lastSurpriseBtn">
+        One Last Surprise 💜
+      </button>
+
+      <p id="lastMessage" class="last-message hidden">
+        Sending you a sky full of wishes and a heart full of happiness! 🦋💗
+      </p>
+
+      <button class="back-btn" id="replayBtn">
+        ↻ Start Again
+      </button>
+    </section>
+
   </main>
+
+  <div id="effects" aria-hidden="true"></div>
+
   <script src="script.js"></script>
 </body>
 </html>
