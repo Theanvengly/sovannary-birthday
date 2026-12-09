@@ -599,3 +599,529 @@ button {
     scrollbar-width: thin;
     scrollbar-color: #bd84dd #f3e5ff;
 }
+/* Background Music Button */
+.music-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 200;
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 30px;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #e9baff, #a56bdb);
+    color: #512579;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(40,0,70,0.3);
+    transition: 0.3s;
+}
+
+.music-button:hover {
+    transform: scale(1.08);
+}
+
+.music-button.playing {
+    animation: musicPulse 1.5s infinite;
+}
+
+@keyframes musicPulse {
+    0%, 100% {
+        box-shadow: 0 5px 15px rgba(40,0,70,0.3);
+    }
+    50% {
+        box-shadow: 0 5px 25px rgba(255,220,255,0.8);
+    }
+}
+/* ===== LILY GIFT SURPRISE SECTION ===== */
+
+#giftScreen {
+  text-align: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 35%, #ffffff 0%, #f5eaff 45%, #dfc8ff 100%);
+}
+
+.gift-content {
+  width: 100%;
+  max-width: 650px;
+  margin: auto;
+  padding: 35px 20px;
+}
+
+.gift-small-title {
+  color: #9b68bd;
+  font-size: 15px;
+  letter-spacing: 2px;
+}
+
+.gift-content h2 {
+  color: #8050a6;
+  font-size: 32px;
+  margin: 12px 0;
+}
+
+.gift-message {
+  color: #806b91;
+  margin-bottom: 10px;
+}
+
+.gift-stage {
+  position: relative;
+  width: 280px;
+  height: 310px;
+  margin: 15px auto 0;
+  perspective: 800px;
+}
+
+/* Gift box */
+
+.gift-box {
+  position: absolute;
+  width: 180px;
+  height: 125px;
+  left: 50px;
+  bottom: 25px;
+  z-index: 3;
+  transform-style: preserve-3d;
+}
+
+.gift-box-front {
+  position: absolute;
+  width: 180px;
+  height: 110px;
+  bottom: 0;
+  background: linear-gradient(135deg, #bd8be8, #9160c4);
+  border: 2px solid #8755b5;
+  border-radius: 8px;
+  box-shadow: 0 12px 20px #8b62a344;
+}
+
+.gift-ribbon {
+  position: absolute;
+  width: 28px;
+  height: 100%;
+  left: 74px;
+  background: linear-gradient(90deg, #ffe6f5, #fff7fc, #f4c8e8);
+}
+
+.gift-lid {
+  position: absolute;
+  width: 200px;
+  height: 32px;
+  left: -10px;
+  top: -5px;
+  z-index: 4;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #d9b3f5, #a875d4);
+  box-shadow: 0 5px 10px #744b9b55;
+  transform-origin: left bottom;
+  transition: transform 1s ease;
+}
+
+.gift-bow {
+  position: absolute;
+  width: 45px;
+  height: 25px;
+  left: 77px;
+  top: -20px;
+  border: 7px solid #fff0fa;
+  border-radius: 50% 50% 10% 50%;
+  transform: rotate(-15deg);
+}
+
+.gift-box.open .gift-lid {
+  transform: translate(-45px, -95px) rotate(-35deg);
+}
+
+/* Lily flower */
+
+.lily-flower {
+  position: absolute;
+  width: 180px;
+  height: 250px;
+  left: 50px;
+  bottom: 95px;
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(100px) scale(0.35);
+  transform-origin: bottom center;
+  transition:
+    transform 1.8s cubic-bezier(.2, .8, .2, 1),
+    opacity 0.8s ease;
+}
+
+.lily-flower.bloom {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.lily-stem {
+  position: absolute;
+  width: 7px;
+  height: 125px;
+  left: 87px;
+  bottom: 0;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #39864c, #83c66e, #347b43);
+  transform: rotate(3deg);
+  transform-origin: bottom;
+}
+
+.lily-leaf {
+  position: absolute;
+  width: 65px;
+  height: 25px;
+  bottom: 45px;
+  background: linear-gradient(135deg, #8ccf79, #3e914d);
+  border-radius: 100% 0 100% 0;
+}
+
+.lily-leaf-left {
+  left: 27px;
+  transform: rotate(20deg);
+}
+
+.lily-leaf-right {
+  right: 22px;
+  transform: rotate(165deg);
+}
+
+.lily-bloom {
+  position: absolute;
+  width: 130px;
+  height: 125px;
+  left: 25px;
+  top: 0;
+  transform-style: preserve-3d;
+  animation: lilySway 4s ease-in-out infinite;
+}
+
+.lily-petal {
+  position: absolute;
+  width: 48px;
+  height: 85px;
+  left: 41px;
+  top: 12px;
+  border-radius: 80% 80% 45% 45%;
+  background: linear-gradient(
+    90deg,
+    #fff9ff 0%,
+    #ffffff 45%,
+    #e8d6ff 100%
+  );
+  border: 1px solid #e6d3f5;
+  transform-origin: 50% 90%;
+  box-shadow: inset -5px -5px 10px #d9c1ef55;
+}
+
+.petal-1 { transform: rotate(0deg) translateY(-13px); }
+.petal-2 { transform: rotate(60deg) translateY(-13px); }
+.petal-3 { transform: rotate(120deg) translateY(-13px); }
+.petal-4 { transform: rotate(180deg) translateY(-13px); }
+.petal-5 { transform: rotate(240deg) translateY(-13px); }
+.petal-6 { transform: rotate(300deg) translateY(-13px); }
+
+.lily-center {
+  position: absolute;
+  width: 19px;
+  height: 19px;
+  left: 55px;
+  top: 52px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f8d66b, #e8a83d);
+  box-shadow: 0 0 12px #f4d27b;
+}
+
+@keyframes lilySway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(4deg); }
+}
+
+/* Buttons and message */
+
+.gift-hint {
+  color: #9066ae;
+  margin: 12px 0 20px;
+}
+
+.gift-open-button,
+.gift-next-button {
+  display: block;
+  margin: 12px auto;
+  padding: 13px 25px;
+  border: none;
+  border-radius: 30px;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #bd8ce8, #8655bd);
+  box-shadow: 0 5px 15px #9063b944;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.gift-open-button:hover,
+.gift-next-button:not(:disabled):hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px #9063b966;
+}
+
+.gift-next-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .gift-content h2 {
+    font-size: 27px;
+  }
+
+  .gift-stage {
+    transform: scale(0.9);
+    transform-origin: top center;
+    margin-bottom: -20px;
+  }
+}
+
+/* ===== LILY GIFT SURPRISE SECTION ===== */
+#giftScreen {
+  text-align: center;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #ffffff 0%, #f5eaff 45%, #dfc8ff 100%);
+}
+.gift-content { width: 100%; max-width: 650px; margin: auto; padding: 35px 20px; }
+.gift-small-title { color: #9b68bd; font-size: 15px; letter-spacing: 2px; }
+.gift-content h2 { color: #8050a6; font-size: 32px; margin: 12px 0; }
+.gift-message { color: #806b91; margin-bottom: 10px; }
+.gift-stage { position: relative; width: 280px; height: 310px; margin: 15px auto 0; perspective: 800px; }
+
+/* Gift box */
+.gift-box { position: absolute; width: 180px; height: 125px; left: 50px; bottom: 25px; z-index: 3; transform-style: preserve-3d; }
+.gift-box-front { position: absolute; width: 180px; height: 110px; bottom: 0; background: linear-gradient(135deg, #bd8be8, #9160c4); border: 2px solid #8755b5; border-radius: 8px; box-shadow: 0 12px 20px #8b62a344; }
+.gift-ribbon { position: absolute; width: 28px; height: 100%; left: 74px; background: linear-gradient(90deg, #ffe6f5, #fff7fc, #f4c8e8); }
+.gift-lid { position: absolute; width: 200px; height: 32px; left: -10px; top: -5px; z-index: 4; border-radius: 8px; background: linear-gradient(135deg, #d9b3f5, #a875d4); box-shadow: 0 5px 10px #744b9b55; transform-origin: left bottom; transition: transform 1s ease; }
+.gift-bow { position: absolute; width: 45px; height: 25px; left: 77px; top: -20px; border: 7px solid #fff0fa; border-radius: 50% 50% 10% 50%; transform: rotate(-15deg); }
+.gift-box.open .gift-lid { transform: translate(-45px, -95px) rotate(-35deg); }
+
+/* Lily flower */
+.lily-flower { position: absolute; width: 180px; height: 250px; left: 50px; bottom: 95px; z-index: 2; opacity: 0; transform: translateY(100px) scale(0.35); transform-origin: bottom center; transition: transform 1.8s cubic-bezier(.2,.8,.2,1), opacity .8s ease; }
+.lily-flower.bloom { opacity: 1; transform: translateY(0) scale(1); }
+.lily-stem { position: absolute; width: 7px; height: 125px; left: 87px; bottom: 0; border-radius: 50%; background: linear-gradient(90deg, #39864c, #83c66e, #347b43); transform: rotate(3deg); transform-origin: bottom; }
+.lily-leaf { position: absolute; width: 65px; height: 25px; bottom: 45px; background: linear-gradient(135deg, #8ccf79, #3e914d); border-radius: 100% 0 100% 0; }
+.lily-leaf-left { left: 27px; transform: rotate(20deg); }
+.lily-leaf-right { right: 22px; transform: rotate(165deg); }
+.lily-bloom { position: absolute; width: 130px; height: 125px; left: 25px; top: 0; transform-style: preserve-3d; animation: lilySway 4s ease-in-out infinite; }
+.lily-petal { position: absolute; width: 48px; height: 85px; left: 41px; top: 12px; border-radius: 80% 80% 45% 45%; background: linear-gradient(90deg, #fff9ff 0%, #ffffff 45%, #e8d6ff 100%); border: 1px solid #e6d3f5; transform-origin: 50% 90%; box-shadow: inset -5px -5px 10px #d9c1ef55; }
+.petal-1 { transform: rotate(0deg) translateY(-13px); }
+.petal-2 { transform: rotate(60deg) translateY(-13px); }
+.petal-3 { transform: rotate(120deg) translateY(-13px); }
+.petal-4 { transform: rotate(180deg) translateY(-13px); }
+.petal-5 { transform: rotate(240deg) translateY(-13px); }
+.petal-6 { transform: rotate(300deg) translateY(-13px); }
+.lily-center { position: absolute; width: 19px; height: 19px; left: 55px; top: 52px; border-radius: 50%; background: radial-gradient(circle, #f8d66b, #e8a83d); box-shadow: 0 0 12px #f4d27b; }
+@keyframes lilySway { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(4deg); } }
+
+/* Gift buttons and message */
+.gift-hint { color: #9066ae; margin: 12px 0 20px; }
+.gift-open-button, .gift-next-button { display: block; margin: 12px auto; padding: 13px 25px; border: none; border-radius: 30px; color: white; font-size: 15px; cursor: pointer; background: linear-gradient(135deg, #bd8ce8, #8655bd); box-shadow: 0 5px 15px #9063b944; transition: transform .25s, box-shadow .25s; }
+.gift-open-button:hover, .gift-next-button:not(:disabled):hover { transform: translateY(-3px); box-shadow: 0 8px 20px #9063b966; }
+.gift-next-button:disabled { opacity: .45; cursor: not-allowed; }
+@media (max-width: 480px) {
+  .gift-content h2 { font-size: 27px; }
+  .gift-stage { transform: scale(.9); transform-origin: top center; margin-bottom: -20px; }
+}
+
+/* ===== BIG, COLORFUL LILY FLOWER UPGRADE ===== */
+.gift-stage {
+  width: 340px;
+  height: 390px;
+  perspective: 1000px;
+}
+
+.gift-box {
+  left: 80px;
+  bottom: 25px;
+}
+
+.lily-flower {
+  width: 280px;
+  height: 310px;
+  left: 30px;
+  bottom: 95px;
+  transform: translateY(120px) scale(0.2) rotate(-8deg);
+}
+
+.lily-flower.bloom {
+  transform: translateY(0) scale(1) rotate(0deg);
+}
+
+.lily-stem {
+  width: 10px;
+  height: 155px;
+  left: 135px;
+  background: linear-gradient(90deg, #176b3b, #8ee36f 45%, #267d45);
+  box-shadow: 0 0 8px #75d66b66;
+}
+
+.lily-leaf {
+  width: 100px;
+  height: 38px;
+  bottom: 55px;
+  background: linear-gradient(135deg, #c0f477, #35a85b 65%, #176b3b);
+  box-shadow: inset 0 2px 5px #eaffbd88, 0 4px 8px #236b3b44;
+}
+
+.lily-leaf-left {
+  left: 25px;
+  transform: rotate(12deg);
+}
+
+.lily-leaf-right {
+  right: 18px;
+  transform: rotate(168deg);
+}
+
+.lily-bloom {
+  width: 250px;
+  height: 230px;
+  left: 15px;
+  top: 0;
+  animation: colorfulLilySway 4.5s ease-in-out infinite;
+  filter: drop-shadow(0 12px 12px #8c55c744);
+}
+
+.lily-petal {
+  width: 88px;
+  height: 150px;
+  left: 81px;
+  top: 22px;
+  border: 2px solid #ffffffaa;
+  border-radius: 85% 85% 48% 48%;
+  transform-origin: 50% 88%;
+  box-shadow: inset -8px -8px 15px #7b3c8c22,
+              inset 5px 5px 14px #ffffff99,
+              0 5px 14px #6b3b8c22;
+}
+
+/* Each petal has its own bright gradient */
+.petal-1 {
+  background: linear-gradient(145deg, #fff7a8 0%, #ffb347 38%, #ff6b9d 100%);
+  transform: rotate(0deg) translateY(-35px);
+}
+
+.petal-2 {
+  background: linear-gradient(145deg, #ffe3f6 0%, #ff75bd 48%, #b94cff 100%);
+  transform: rotate(60deg) translateY(-35px);
+}
+
+.petal-3 {
+  background: linear-gradient(145deg, #e6ffff 0%, #61d9ff 45%, #6977ff 100%);
+  transform: rotate(120deg) translateY(-35px);
+}
+
+.petal-4 {
+  background: linear-gradient(145deg, #f5ffd6 0%, #a6e86b 45%, #21b78a 100%);
+  transform: rotate(180deg) translateY(-35px);
+}
+
+.petal-5 {
+  background: linear-gradient(145deg, #fff0d2 0%, #ff9b66 45%, #ed4d72 100%);
+  transform: rotate(240deg) translateY(-35px);
+}
+
+.petal-6 {
+  background: linear-gradient(145deg, #f6e6ff 0%, #b58aff 48%, #7654d9 100%);
+  transform: rotate(300deg) translateY(-35px);
+}
+
+.lily-center {
+  width: 30px;
+  height: 30px;
+  left: 110px;
+  top: 91px;
+  background: radial-gradient(circle at 35% 30%, #fff9a6, #ffbd28 55%, #f07824);
+  border: 3px solid #fff2a8;
+  box-shadow: 0 0 12px #ffd64f, 0 0 28px #ffb52e99;
+  z-index: 5;
+}
+
+.lily-center::before,
+.lily-center::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 32px;
+  left: 8px;
+  top: -24px;
+  border-radius: 50%;
+  background: linear-gradient(#fff3a0, #e99b22);
+  transform: rotate(-28deg);
+  transform-origin: bottom center;
+}
+
+.lily-center::after {
+  transform: rotate(28deg);
+}
+
+@keyframes colorfulLilySway {
+  0%, 100% { transform: rotate(-3deg) scale(1); }
+  50% { transform: rotate(3deg) scale(1.035); }
+}
+
+@media (max-width: 480px) {
+  .gift-stage {
+    transform: scale(0.82);
+    transform-origin: top center;
+    margin-bottom: -55px;
+  }
+}
+/* NEW REALISTIC LILY GIFT DESIGN */
+
+#giftScreen {
+    background: linear-gradient(
+        135deg,
+        #f9e8f2,
+        #e8d5f5,
+        #f7dce8
+    ) !important;
+}
+/* Colorful realistic flower bouquet */
+
+#lilyFlower {
+    width: min(95vw, 550px);
+    height: 480px;
+
+    background-image: url("photos/flower-bouquet.png");
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: transparent;
+
+    opacity: 0;
+    transform: scale(0.65);
+    transition: all 1.3s ease;
+}
+
+#lilyFlower > * {
+    display: none !important;
+}
+
+#lilyFlower.bloom {
+    opacity: 1;
+    transform: scale(1);
+}
+
+@media (max-width: 600px) {
+    #lilyFlower {
+        width: 95vw;
+        height: 350px;
+    }
+}
+#giftScreen {
+    background: linear-gradient(
+        135deg,
+        #ffe0ec,
+        #ffc1d6,
+        #f8d5ed,
+        #ffe6f0
+    ) !important;
+}

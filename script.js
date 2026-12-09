@@ -157,6 +157,37 @@ openLetterBtn.addEventListener("click", typeLetter);
 
 
 // ==================================
+// 3D LILY GIFT BOX ANIMATION
+// ==================================
+
+const giftBox = document.getElementById("giftBox");
+const lilyFlower = document.getElementById("lilyFlower");
+const openGiftButton = document.getElementById("openGiftButton");
+const giftNextButton = document.getElementById("giftNextButton");
+const giftHint = document.getElementById("giftHint");
+
+let giftHasOpened = false;
+
+openGiftButton.addEventListener("click", () => {
+    if (giftHasOpened) return;
+
+    giftHasOpened = true;
+    giftBox.classList.add("open");
+
+    // Let the box begin opening before the lily appears.
+    setTimeout(() => {
+        lilyFlower.classList.add("bloom");
+    }, 450);
+
+    setTimeout(() => {
+        giftHint.textContent = "A beautiful lily, just for you! 🤍";
+        openGiftButton.textContent = "Your Gift Is Opened 💜";
+        giftNextButton.disabled = false;
+    }, 1800);
+});
+
+
+// ==================================
 // CONFETTI EFFECT
 // ==================================
 
@@ -265,6 +296,45 @@ document.getElementById("replayBtn").addEventListener("click", () => {
     lightbox.classList.remove("active");
     lightboxImage.src = "";
 
+    // Reset Lily gift box animation
+    giftHasOpened = false;
+    giftBox.classList.remove("open");
+    lilyFlower.classList.remove("bloom");
+    openGiftButton.textContent = "Open My Gift 🎁";
+    giftHint.textContent = "Tap the button to open your gift 🎁";
+    giftNextButton.disabled = true;
+
     // Return to welcome screen
     showScreen("welcomeScreen");
+
+});
+
+
+// ==================================
+// BACKGROUND MUSIC
+// ==================================
+
+const bgMusic = document.getElementById("bgMusic");
+const musicToggle = document.getElementById("musicToggle");
+
+bgMusic.volume = 0.35;
+
+musicToggle.addEventListener("click", async () => {
+    if (bgMusic.paused) {
+        try {
+            await bgMusic.play();
+
+            musicToggle.textContent = "🎵 Music On";
+            musicToggle.classList.add("playing");
+
+        } catch (error) {
+            musicToggle.textContent = "Tap to Play 🎵";
+        }
+
+    } else {
+        bgMusic.pause();
+
+        musicToggle.textContent = "🎵 Play Music";
+        musicToggle.classList.remove("playing");
+    }
 });

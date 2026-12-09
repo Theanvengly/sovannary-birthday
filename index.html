@@ -129,14 +129,70 @@
                 <button class="secondary-btn" data-back="galleryScreen">
                     ← Back
                 </button>
-                <button class="main-btn" data-next="birthdayScreen">
-                    Continue 🎂
+                <button class="main-btn" data-next="giftScreen">
+                    Continue 🎁
+                </button>
+            </div>
+        </div>
+    </section>
+    
+   
+
+    <!-- SCREEN 4: LILY GIFT BOX SURPRISE -->
+    <section class="screen" id="giftScreen">
+        <div class="page-content gift-content">
+            <p class="small-text">A little surprise for you</p>
+            <h1>A Special Gift 🤍</h1>
+            <p class="section-description">
+                There's something beautiful waiting inside...
+            </p>
+
+            <div class="gift-stage">
+                <div class="lily-flower" id="lilyFlower" aria-label="White lily flower">
+                    <div class="lily-stem"></div>
+                    <div class="lily-leaf lily-leaf-left"></div>
+                    <div class="lily-leaf lily-leaf-right"></div>
+                    <div class="lily-bloom">
+                        <span class="lily-petal petal-1"></span>
+                        <span class="lily-petal petal-2"></span>
+                        <span class="lily-petal petal-3"></span>
+                        <span class="lily-petal petal-4"></span>
+                        <span class="lily-petal petal-5"></span>
+                        <span class="lily-petal petal-6"></span>
+                        <span class="lily-center"></span>
+                    </div>
+                </div>
+
+                <div class="gift-box" id="giftBox">
+                    <div class="gift-lid">
+                        <div class="gift-bow"></div>
+                    </div>
+                    <div class="gift-box-front">
+                        <div class="gift-ribbon"></div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="gift-hint" id="giftHint">
+                Tap the button to open your gift 🎁
+            </p>
+
+            <button class="main-btn gift-open-button" id="openGiftButton">
+                Open My Gift 🎁
+            </button>
+
+            <div class="navigation">
+                <button class="secondary-btn" data-back="letterScreen">
+                    ← Back
+                </button>
+                <button class="main-btn" id="giftNextButton" data-next="birthdayScreen" disabled>
+                    Continue to Make a Wish ✨
                 </button>
             </div>
         </div>
     </section>
 
-    <!-- SCREEN 4: BIRTHDAY CELEBRATION -->
+    <!-- SCREEN 5: BIRTHDAY CELEBRATION -->
     <section class="screen" id="birthdayScreen">
         <div class="page-content celebration-content">
             <p class="small-text">It's celebration time!</p>
@@ -167,7 +223,7 @@
             </button>
 
             <div class="navigation">
-                <button class="secondary-btn" data-back="letterScreen">
+                <button class="secondary-btn" data-back="giftScreen">
                     ← Back
                 </button>
                 <button class="main-btn" data-next="finalScreen">
@@ -176,6 +232,7 @@
             </div>
         </div>
     </section>
+    
 
     <!-- SCREEN 5: FINAL SURPRISE -->
     <section class="screen" id="finalScreen">
@@ -213,6 +270,15 @@
             </button>
         </div>
     </section>
+    <!-- Background Music -->
+<audio id="bgMusic" loop>
+    <source src="music/birthday-music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Music Button -->
+<button id="musicToggle" class="music-button">
+    🎵 Play Music
+</button>
 
     <script src="script.js"></script>
 </body>
