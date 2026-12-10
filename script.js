@@ -214,6 +214,67 @@ function launchConfetti() {
     }
 }
 
+// ==================================
+// COLORFUL FIREWORKS ANIMATION
+// ==================================
+
+function launchFireworks() {
+    const overlay = document.createElement("div");
+    overlay.className = "fireworks-overlay";
+    document.body.appendChild(overlay);
+
+    function createBurst(x, y) {
+        const colors = [
+            "#ff4d9d",
+            "#ffd700",
+            "#00e5ff",
+            "#b967ff",
+            "#7cff6b",
+            "#ff7043",
+            "#ffffff"
+        ];
+
+        const particleCount = 35;
+
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement("span");
+            particle.className = "firework-particle";
+
+            const angle = (Math.PI * 2 * i) / particleCount;
+            const distance = 70 + Math.random() * 100;
+
+            const moveX = Math.cos(angle) * distance;
+            const moveY = Math.sin(angle) * distance;
+
+            particle.style.left = x + "%";
+            particle.style.top = y + "%";
+            particle.style.setProperty("--move-x", moveX + "px");
+            particle.style.setProperty("--move-y", moveY + "px");
+
+            particle.style.background =
+                colors[Math.floor(Math.random() * colors.length)];
+
+            particle.style.animationDelay =
+                Math.random() * 0.2 + "s";
+
+            overlay.appendChild(particle);
+        }
+    }
+
+    // Create several fireworks bursts
+    createBurst(25, 30);
+
+    setTimeout(() => createBurst(75, 25), 400);
+    setTimeout(() => createBurst(50, 45), 800);
+    setTimeout(() => createBurst(15, 55), 1200);
+    setTimeout(() => createBurst(85, 55), 1500);
+
+    // Remove fireworks after animation
+    setTimeout(() => {
+        overlay.remove();
+    }, 4500);
+}
+
 
 // ==================================
 // BLOW THE CANDLE
@@ -238,6 +299,8 @@ blowCandleBtn.addEventListener("click", () => {
     blowCandleBtn.textContent = "Wish Made! 💜";
 
     launchConfetti();
+     // NEW: Show colorful fireworks
+    launchFireworks();
 });
 
 
