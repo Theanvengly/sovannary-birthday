@@ -154,6 +154,33 @@ function typeLetter() {
 }
 
 openLetterBtn.addEventListener("click", typeLetter);
+// ==================================
+// FLOATING HEART EFFECT
+// ==================================
+
+function createHeartEffect() {
+    const giftStage = document.querySelector(".gift-stage");
+
+    const hearts = ["💜", "💗", "💕", "💖", "❤️", "🤍", "💘"];
+
+    for (let i = 0; i < 35; i++) {
+        const heart = document.createElement("span");
+
+        heart.className = "gift-heart";
+        heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+
+        heart.style.left = (20 + Math.random() * 60) + "%";
+        heart.style.setProperty("--heart-x", (Math.random() * 400 - 200) + "px");
+        heart.style.setProperty("--heart-rotate", (Math.random() * 90 - 45) + "deg");
+        heart.style.animationDelay = (Math.random() * 0.8) + "s";
+
+        giftStage.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 3500);
+    }
+}
 
 
 // ==================================
@@ -167,12 +194,47 @@ const giftNextButton = document.getElementById("giftNextButton");
 const giftHint = document.getElementById("giftHint");
 
 let giftHasOpened = false;
+// ==================================
+// FALLING I LOVE YOU TEXT EFFECT
+// ==================================
+
+function createLoveTextEffect() {
+    const messages = [
+        "I LOVE YOU 💜",
+        "LOVE YOU SO MUCH 💗",
+        "YOU ARE SPECIAL 💕",
+        "MY DEAR 🤍",
+        "FOREVER IN MY HEART 💖"
+    ];
+
+    for (let i = 0; i < 35; i++) {
+        const text = document.createElement("div");
+
+        text.className = "falling-love";
+        text.textContent =
+            messages[Math.floor(Math.random() * messages.length)];
+
+        text.style.left = Math.random() * 95 + "vw";
+        text.style.animationDelay = Math.random() * 4 + "s";
+        text.style.animationDuration = (4 + Math.random() * 3) + "s";
+        text.style.fontSize = (16 + Math.random() * 12) + "px";
+
+        document.body.appendChild(text);
+
+        setTimeout(() => {
+            text.remove();
+        }, 8000);
+    }
+}
 
 openGiftButton.addEventListener("click", () => {
     if (giftHasOpened) return;
 
     giftHasOpened = true;
+    createHeartEffect();
+    createLoveTextEffect();
     giftBox.classList.add("open");
+    
 
     // Let the box begin opening before the lily appears.
     setTimeout(() => {

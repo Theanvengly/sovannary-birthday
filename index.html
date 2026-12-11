@@ -6,6 +6,40 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Happy Birthday Sovannary 💜</title>
     <link rel="stylesheet" href="style.css">
+
+    <!-- Refined luxury gift box design, embedded in HTML -->
+    <style>
+      #giftScreen .gift-stage{min-height:390px!important;display:flex!important;align-items:center!important;justify-content:center!important;position:relative!important;perspective:1200px!important;overflow:visible!important;padding:35px 0 15px!important}
+      #giftScreen .gift-box{position:relative!important;width:290px!important;height:245px!important;margin:35px auto 10px!important;transform-style:preserve-3d!important;filter:drop-shadow(0 24px 20px rgba(91,35,105,.25))!important;transition:transform .8s ease!important;z-index:2!important}
+      #giftScreen .gift-box-front{position:absolute!important;left:30px!important;bottom:10px!important;width:230px!important;height:155px!important;overflow:hidden!important;box-sizing:border-box!important;border:1px solid rgba(110,48,125,.28)!important;border-radius:5px 5px 13px 13px!important;background:linear-gradient(110deg,#9142b2 0%,#bd70d1 23%,#e7b4ed 49%,#bd6bce 76%,#843ba5 100%)!important;box-shadow:inset 13px 0 18px rgba(255,255,255,.24),inset -13px 0 20px rgba(64,15,83,.2),inset 0 -12px 18px rgba(65,20,82,.12)!important;transform:translateZ(12px)!important}
+      #giftScreen .gift-box-front:after{content:""!important;position:absolute!important;inset:0!important;background:linear-gradient(90deg,transparent 41%,#f9dff2 42%,#fff7fd 50%,#eeb9e8 58%,transparent 59%)!important;z-index:1!important}
+      #giftScreen .gift-ribbon{position:absolute!important;top:0!important;bottom:0!important;left:50%!important;width:42px!important;height:auto!important;transform:translateX(-50%)!important;background:linear-gradient(90deg,#d987c8,#fff0fb 28%,#fff 50%,#f4c4e8 76%,#c76bb4)!important;box-shadow:inset 2px 0 4px rgba(255,255,255,.8),0 0 8px rgba(255,255,255,.25)!important;z-index:2!important}
+      #giftScreen .gift-lid{position:absolute!important;left:12px!important;top:49px!important;width:266px!important;height:51px!important;box-sizing:border-box!important;border:1px solid rgba(103,44,124,.3)!important;border-radius:11px!important;background:linear-gradient(145deg,#f0c9f4,#d89be7 28%,#b96bd2 68%,#9144b4)!important;box-shadow:inset 0 5px 9px rgba(255,255,255,.55),inset 0 -5px 8px rgba(74,24,91,.14),0 11px 17px rgba(75,25,91,.24)!important;transform-origin:12% 50%!important;transition:transform 1s cubic-bezier(.2,.8,.2,1)!important;z-index:5!important}
+      #giftScreen .gift-lid:after{content:""!important;position:absolute!important;left:50%!important;top:0!important;bottom:0!important;width:42px!important;transform:translateX(-50%)!important;background:linear-gradient(90deg,#d987c8,#fff0fb 28%,#fff 50%,#f4c4e8 76%,#c76bb4)!important}
+      #giftScreen .gift-bow{position:absolute!important;left:50%!important;top:-47px!important;width:130px!important;height:75px!important;transform:translateX(-50%)!important;background:radial-gradient(ellipse at 50% 27%,#fff7fd 0 8px,#e9a4d7 9px 14px,transparent 15px)!important;z-index:8!important;transition:transform .9s ease!important}
+      #giftScreen .gift-bow:before,#giftScreen .gift-bow:after{content:""!important;position:absolute!important;top:5px!important;width:61px!important;height:47px!important;box-sizing:border-box!important;border:7px solid #ffe8f8!important;border-radius:75% 25% 70% 30%!important;background:linear-gradient(145deg,#fff0fb,#f4b4df 35%,#d879bd 72%,#a94f9b)!important;box-shadow:inset 4px 3px 7px rgba(255,255,255,.8),inset -4px -4px 7px rgba(119,35,105,.2),0 5px 8px rgba(94,32,91,.18)!important}
+      #giftScreen .gift-bow:before{left:2px!important;transform:rotate(24deg)!important}#giftScreen .gift-bow:after{right:2px!important;transform:scaleX(-1) rotate(24deg)!important}
+      .gift-box.open .gift-lid {
+    transform: translateY(-100px) rotate(-20deg);
+    opacity: 1;
+    transition: transform 1s ease;
+}
+      .gift-box.open .gift-bow {
+    transform: translateY(-100px) rotate(-20deg);
+    opacity: 1;
+    transition: transform 1s ease;
+}
+      #giftScreen .gift-hint{color:#994b91!important}
+      @media(max-width:600px){#giftScreen .gift-stage{min-height:330px!important}#giftScreen .gift-box{transform:scale(.86)!important;transform-origin:center center!important}#giftScreen .gift-box.open{transform:scale(.86)!important}}
+      /* Hide gift cover after opening */
+#giftBox.open .gift-lid {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+    </style>
+
 </head>
 <body>
 
