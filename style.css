@@ -814,17 +814,22 @@ button {
         opacity: 0;
     }
 }
-/* Gift page buttons on mobile */
-@media (max-width: 600px) {
+/* Gift navigation buttons - iPhone layout */
+@media screen and (max-width: 768px) {
+
     #giftScreen .navigation {
-        display: flex;
-        flex-direction: column-reverse;
-        align-items: center;
-        gap: 12px;
+        display: flex !important;
+        flex-direction: column-reverse !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important;
+        gap: 12px !important;
     }
 
     #giftScreen .navigation button {
-        width: 100%;
-        max-width: 280px;
+        display: block !important;
+        width: 100% !important;
+        max-width: 300px !important;
+        margin: 0 auto !important;
     }
 }
