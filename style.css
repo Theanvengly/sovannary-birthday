@@ -814,3 +814,17 @@ button {
         opacity: 0;
     }
 }
+/* Gift page buttons on mobile */
+@media (max-width: 600px) {
+    #giftScreen .navigation {
+        display: flex;
+        flex-direction: column-reverse;
+        align-items: center;
+        gap: 12px;
+    }
+
+    #giftScreen .navigation button {
+        width: 100%;
+        max-width: 280px;
+    }
+}
